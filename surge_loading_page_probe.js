@@ -18,7 +18,8 @@ if ($request.method !== "GET" || !endpoint.test($request.url)) {
     payload.data &&
     typeof payload.data === "object" &&
     !Array.isArray(payload.data) &&
-    payload.data.activityType === "ADVERTISE_ACTIVITY" &&
+    (payload.data.activityType === "ADVERTISE_ACTIVITY" ||
+      payload.data.activityType === "H5_ACTIVITY") &&
     typeof payload.data.imgUrl === "string" &&
     payload.data.imgUrl.length > 0
   ) {

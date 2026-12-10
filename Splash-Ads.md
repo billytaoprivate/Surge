@@ -3,7 +3,7 @@
 模块地址：
 
 ```text
-https://raw.githubusercontent.com/billytaoprivate/Surge/main/Splash-Ads.sgmodule
+https://raw.githubusercontent.com/billytaoprivate/Surge/main/Sgmodule/Splash-Ads.sgmodule
 ```
 
 在 Surge 中通过该 URL 安装并启用模块。模块包含一汽奥迪、飞客和财新的 HTTP Response 脚本及其 MITM 主机名，不修改现有策略或添加放行规则。还需启用脚本和 MITM，并在设备上安装、信任 Surge CA。配置同步不等于证书信任自动迁移；已有同类独立脚本规则应先停用，避免重复执行。

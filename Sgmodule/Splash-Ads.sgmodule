@@ -1,10 +1,13 @@
 #!name=Splash Ads
-#!desc=Experimental launch-screen ad filtering for Audi, Flyert and Caixin.
+#!desc=Experimental launch-screen ad filtering for Audi, Flyert, Caixin and CITIC.
 
 [Script]
 SplashAds-Audi = type=http-response,pattern=^https://audi2c[.]faw-vw[.]com/cnapi/v1/loading_page/get([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_loading_page_probe.js,requires-body=1,timeout=10
 SplashAds-Flyert = type=http-response,pattern=^https://www[.]flyert[.]com[.]cn/api/mobile/index[.]php[?],script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_flyert_startpage.js,requires-body=1,timeout=10
 SplashAds-Caixin = type=http-response,pattern=^https://gg[.]caixin[.]com/s[?],script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_caixin_startpage.js,requires-body=1,timeout=10
+SplashAds-CITIC-Request = type=http-request,pattern=^https://ump[.]sz[.]creditcard[.]ecitic[.]com/citiccard/cm-ump/ump-gateway/ump-net-app/ump-net-app/adv([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_citic_startpage_request.js,requires-body=1,timeout=10
+SplashAds-CITIC-Response = type=http-response,pattern=^https://ump[.]sz[.]creditcard[.]ecitic[.]com/citiccard/cm-ump/ump-gateway/ump-net-app/ump-net-app/adv([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_citic_startpage.js,requires-body=1,timeout=10
+SplashAds-CITIC-Images = type=http-request,pattern=^https://ump[.]szcdn[.]creditcard[.]ecitic[.]com/ump/img/[^/?#]+([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_citic_splash_images_experiment.js,timeout=10
 
 [MITM]
-hostname = %APPEND% audi2c.faw-vw.com, www.flyert.com.cn, gg.caixin.com
+hostname = %APPEND% audi2c.faw-vw.com, www.flyert.com.cn, gg.caixin.com, ump.sz.creditcard.ecitic.com, ump.szcdn.creditcard.ecitic.com

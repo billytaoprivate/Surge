@@ -1,5 +1,5 @@
 #!name=Splash Ads
-#!desc=Experimental launch-screen ad filtering for Audi, Flyert, Caixin and CITIC.
+#!desc=Experimental launch-screen ad filtering for Audi, Flyert, Caixin and CITIC (credit card and bank).
 
 [Script]
 SplashAds-Audi = type=http-response,pattern=^https://audi2c[.]faw-vw[.]com/cnapi/v1/loading_page/get([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_loading_page_probe.js,requires-body=1,timeout=10
@@ -8,6 +8,7 @@ SplashAds-Caixin = type=http-response,pattern=^https://gg[.]caixin[.]com/s[?],sc
 SplashAds-CITIC-Request = type=http-request,pattern=^https://ump[.]sz[.]creditcard[.]ecitic[.]com/citiccard/cm-ump/ump-gateway/ump-net-app/ump-net-app/adv([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_citic_startpage_request.js,requires-body=1,timeout=10
 SplashAds-CITIC-Response = type=http-response,pattern=^https://ump[.]sz[.]creditcard[.]ecitic[.]com/citiccard/cm-ump/ump-gateway/ump-net-app/ump-net-app/adv([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_citic_startpage.js,requires-body=1,timeout=10
 SplashAds-CITIC-Images = type=http-request,pattern=^https://ump[.]szcdn[.]creditcard[.]ecitic[.]com/ump/img/[^/?#]+([?]|$),script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_citic_splash_images_experiment.js,timeout=10
+SplashAds-CITICBank-Images = type=http-request,pattern=^https://autoload[.]bank[.]ecitic[.]com/imcslego/cloud/[0-9a-f]{32}[.](png|jpe?g)[?]width=750&height=1624$,script-path=https://raw.githubusercontent.com/billytaoprivate/Surge/main/RemoveADScripts/surge_citicbank_splash_images.js,timeout=10
 
 [MITM]
-hostname = %APPEND% audi2c.faw-vw.com, www.flyert.com.cn, gg.caixin.com, ump.sz.creditcard.ecitic.com, ump.szcdn.creditcard.ecitic.com
+hostname = %APPEND% audi2c.faw-vw.com, www.flyert.com.cn, gg.caixin.com, ump.sz.creditcard.ecitic.com, ump.szcdn.creditcard.ecitic.com, autoload.bank.ecitic.com
